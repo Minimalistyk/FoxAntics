@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c3yq40l58q1br"]
+
+[ext_resource type="Script" uid="uid://cs1jmsfm5e7il" path="res://Scenes/Enemies/BallSpikes/BallSpikes.gd" id="1_tryd8"]
+[ext_resource type="Texture2D" uid="uid://c0tenpki5i5km" path="res://assets/danger/spiked_ball.png" id="1_u6x22"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tryd8"]
+
+[node name="BallSpikes" type="PathFollow2D" unique_id=2036524418]
+rotates = false
+script = ExtResource("1_tryd8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=715287171]
+texture = ExtResource("1_u6x22")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1512190967]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2041717408]
+shape = SubResource("CircleShape2D_tryd8")

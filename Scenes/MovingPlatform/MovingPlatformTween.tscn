@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://drpnaiuk5kop1"]
+
+[ext_resource type="Script" uid="uid://ewtexi0q06dm" path="res://Scenes/MovingPlatform/MovingPlatformTween.gd" id="1_qa3u4"]
+[ext_resource type="Texture2D" uid="uid://lsn0vxala2fn" path="res://assets/tiles/Terrain (16x16).png" id="1_ysd43"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qa3u4"]
+size = Vector2(46, 14)
+
+[node name="MovingPlatformTween" type="AnimatableBody2D" unique_id=1768702635]
+collision_mask = 0
+script = ExtResource("1_qa3u4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293412952]
+shape = SubResource("RectangleShape2D_qa3u4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=696378270]
+texture = ExtResource("1_ysd43")
+region_enabled = true
+region_rect = Rect2(193, 129, 46, 14)

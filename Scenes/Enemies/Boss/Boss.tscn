@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://bwswjq17b8ee2"]
+
+[ext_resource type="Script" uid="uid://gf2wt1k22mnx" path="res://Scenes/Enemies/Boss/Boss.gd" id="1_hxirr"]
+[ext_resource type="Texture2D" uid="uid://desb1sfovpf15" path="res://assets/enemies/boss/boss.png" id="1_sq1s0"]
+[ext_resource type="PackedScene" uid="uid://jclw0lutaetu" path="res://Scenes/Utility/Shooter/Shooter.tscn" id="3_ycee1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hxirr"]
+radius = 23.0
+height = 70.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycee1"]
+size = Vector2(20, 356)
+
+[sub_resource type="Animation" id="Animation_sq1s0"]
+resource_name = "Arrive"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.5, 0.5)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"activate_collisions"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_hxirr"]
+resource_name = "Attack"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5000001, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-150, 0), Vector2(0, -125), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ycee1"]
+resource_name = "Hit"
+length = 2.0
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8000001, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.9438271, 0.22137493, 0.23073956, 1), Color(1, 1, 1, 1), Color(0.9438271, 0.22137493, 0.23073956, 1), Color(1, 1, 1, 1), Color(0.9438271, 0.22137493, 0.23073956, 1), Color(1, 1, 1, 1), Color(0.9438271, 0.22137493, 0.23073956, 1), Color(1, 1, 1, 1), Color(0.9438271, 0.22137493, 0.23073956, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p6b2q"]
+resource_name = "Pulse"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5000001, 2, 2.5000002, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -150), Vector2(0, 0), Vector2(0, -150), Vector2(0, 0), Vector2(0, -150), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bkrwd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/Sprite2D:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lme58"]
+_data = {
+&"Arrive": SubResource("Animation_sq1s0"),
+&"Attack": SubResource("Animation_hxirr"),
+&"Hit": SubResource("Animation_ycee1"),
+&"Pulse": SubResource("Animation_p6b2q"),
+&"RESET": SubResource("Animation_bkrwd")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sq1s0"]
+animation = &"Arrive"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hxirr"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ycee1"]
+animation = &"Hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p6b2q"]
+animation = &"Pulse"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bkrwd"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lme58"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xg1aj"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"on_trigger"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ectx"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gtnai"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6xnkd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ycee1"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1vil0"]
+states/Arrive/node = SubResource("AnimationNodeAnimation_sq1s0")
+states/Arrive/position = Vector2(459.6, 100)
+states/Attack/node = SubResource("AnimationNodeAnimation_hxirr")
+states/Attack/position = Vector2(723.60004, 180)
+states/Hit/node = SubResource("AnimationNodeAnimation_ycee1")
+states/Hit/position = Vector2(486.8, 185.6)
+states/Pulse/node = SubResource("AnimationNodeAnimation_p6b2q")
+states/Pulse/position = Vector2(729.2, 99.776)
+states/RESET/node = SubResource("AnimationNodeAnimation_bkrwd")
+states/RESET/position = Vector2(318.8, 100.064)
+transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_lme58"), "RESET", "Arrive", SubResource("AnimationNodeStateMachineTransition_xg1aj"), "Arrive", "Pulse", SubResource("AnimationNodeStateMachineTransition_5ectx"), "Pulse", "Attack", SubResource("AnimationNodeStateMachineTransition_gtnai"), "Attack", "Pulse", SubResource("AnimationNodeStateMachineTransition_6xnkd"), "Hit", "Pulse", SubResource("AnimationNodeStateMachineTransition_ycee1")]
+
+[node name="Boss" type="Node2D" unique_id=2139628826]
+script = ExtResource("1_hxirr")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=685956188]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=700260390]
+position = Vector2(0, -37)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("1_sq1s0")
+
+[node name="HitBox" type="Area2D" parent="Visuals" unique_id=554353249]
+collision_layer = 8
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/HitBox" unique_id=191395755]
+position = Vector2(0, -35)
+shape = SubResource("CapsuleShape2D_hxirr")
+
+[node name="Shooter" parent="Visuals" unique_id=1479004237 instance=ExtResource("3_ycee1")]
+speed = 200.0
+bullet_key = 3
+
+[node name="Trigger" type="Area2D" parent="." unique_id=164919574]
+position = Vector2(-100, 0)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=1215523433]
+position = Vector2(0, -168)
+shape = SubResource("RectangleShape2D_ycee1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2086992577]
+libraries/ = SubResource("AnimationLibrary_lme58")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=254658694]
+deterministic = false
+tree_root = SubResource("AnimationNodeStateMachine_1vil0")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/on_trigger = false
+
+[connection signal="area_entered" from="Visuals/HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="area_entered" from="Trigger" to="." method="_on_trigger_area_entered"]

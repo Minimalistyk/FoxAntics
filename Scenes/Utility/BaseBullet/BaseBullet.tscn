@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b3j5yl8xlep66"]
+
+[ext_resource type="Script" uid="uid://c06yx1to3nux5" path="res://Scenes/Utility/BaseBullet/BaseBullet.gd" id="1_t5jvf"]
+[ext_resource type="PackedScene" uid="uid://bqc4gwmslkfk5" path="res://Scenes/Utility/LifeTimer/LifeTimer.tscn" id="2_q4t4v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vgd1h"]
+radius = 4.0
+
+[node name="BaseBullet" type="Area2D" unique_id=1921267588]
+script = ExtResource("1_t5jvf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1616997792]
+shape = SubResource("CircleShape2D_vgd1h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=953017392]
+scale = Vector2(0.5, 0.5)
+
+[node name="LifeTimer" parent="." unique_id=259856800 instance=ExtResource("2_q4t4v")]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://jclw0lutaetu"]
+
+[ext_resource type="Script" uid="uid://bawwjoa2ow65h" path="res://Scenes/Utility/Shooter/Shooter.gd" id="1_2fsr1"]
+[ext_resource type="AudioStream" uid="uid://bmwvitg8eighh" path="res://assets/sound/laser.wav" id="2_53d8w"]
+
+[node name="Shooter" type="Node2D" unique_id=1479004237]
+script = ExtResource("1_2fsr1")
+
+[node name="ShootCdTimer" type="Timer" parent="." unique_id=776789720]
+one_shot = true
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=616058236]
+stream = ExtResource("2_53d8w")
+volume_db = -30.0
+
+[connection signal="timeout" from="ShootCdTimer" to="." method="_on_shoot_cd_timer_timeout"]

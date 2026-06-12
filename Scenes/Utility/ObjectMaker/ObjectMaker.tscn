@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cfnmiv614i5h2"]
+
+[ext_resource type="Script" uid="uid://cs3cf235g0dmi" path="res://Scenes/Utility/ObjectMaker/ObjectMaker.gd" id="1_i6cac"]
+
+[node name="ObjectMaker" type="Node2D" unique_id=73754179]
+script = ExtResource("1_i6cac")

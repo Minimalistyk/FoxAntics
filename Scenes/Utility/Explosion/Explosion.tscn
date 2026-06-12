@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://basq12wand3kl"]
+
+[ext_resource type="Texture2D" uid="uid://ctcxwyccw3pi2" path="res://assets/explosion/enemy-deadth.png" id="1_nuqtf"]
+[ext_resource type="Script" uid="uid://bfuj8osnfliwx" path="res://Scenes/Utility/Explosion/Explosion.gd" id="2_sokmo"]
+[ext_resource type="AudioStream" uid="uid://gog5tdktewjs" path="res://assets/sound/pickup3.ogg" id="3_vyl64"]
+[ext_resource type="AudioStream" uid="uid://c3708555byo85" path="res://assets/sound/pickup5.ogg" id="4_d61ul"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sokmo"]
+atlas = ExtResource("1_nuqtf")
+region = Rect2(0, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_woaog"]
+atlas = ExtResource("1_nuqtf")
+region = Rect2(40, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyl64"]
+atlas = ExtResource("1_nuqtf")
+region = Rect2(80, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d61ul"]
+atlas = ExtResource("1_nuqtf")
+region = Rect2(120, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsmsk"]
+atlas = ExtResource("1_nuqtf")
+region = Rect2(160, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j74wy"]
+atlas = ExtResource("1_nuqtf")
+region = Rect2(200, 0, 40, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v17fq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sokmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_woaog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyl64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d61ul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsmsk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j74wy")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 12.0
+}]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rsmsk"]
+streams_count = 2
+stream_0/stream = ExtResource("3_vyl64")
+stream_1/stream = ExtResource("4_d61ul")
+
+[node name="Explosion" type="AnimatedSprite2D" unique_id=853168971]
+sprite_frames = SubResource("SpriteFrames_v17fq")
+animation = &"explosion"
+autoplay = "explosion"
+script = ExtResource("2_sokmo")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1298782234]
+stream = SubResource("AudioStreamRandomizer_rsmsk")
+volume_db = -25.0
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

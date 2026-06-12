@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bg1t7mko2yt7d"]
+
+[ext_resource type="LabelSettings" uid="uid://b6gls0u3nwtum" path="res://Resources/label_score.tres" id="1_auti3"]
+[ext_resource type="Script" uid="uid://b0p1kdandbqwh" path="res://Scenes/HUD/Hud.gd" id="1_hv4tk"]
+[ext_resource type="Texture2D" uid="uid://c83vohm7kfe4b" path="res://assets/items/pixel heart 2.png" id="2_hv4tk"]
+
+[node name="HUD" type="Control" unique_id=1654383168]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hv4tk")
+
+[node name="MContainer" type="MarginContainer" parent="." unique_id=76589988]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+
+[node name="ScoreLabel" type="Label" parent="MContainer" unique_id=1961177307]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "0000"
+label_settings = ExtResource("1_auti3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MContainer" unique_id=750902354]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="H1" type="TextureRect" parent="MContainer/HBoxContainer" unique_id=1085849352]
+layout_mode = 2
+texture = ExtResource("2_hv4tk")
+stretch_mode = 4
+
+[node name="H2" type="TextureRect" parent="MContainer/HBoxContainer" unique_id=99606573]
+layout_mode = 2
+texture = ExtResource("2_hv4tk")
+stretch_mode = 4
+
+[node name="H3" type="TextureRect" parent="MContainer/HBoxContainer" unique_id=2129823143]
+layout_mode = 2
+texture = ExtResource("2_hv4tk")
+stretch_mode = 4
+
+[node name="H4" type="TextureRect" parent="MContainer/HBoxContainer" unique_id=1856756456]
+layout_mode = 2
+texture = ExtResource("2_hv4tk")
+stretch_mode = 4
+
+[node name="H5" type="TextureRect" parent="MContainer/HBoxContainer" unique_id=2056667093]
+layout_mode = 2
+texture = ExtResource("2_hv4tk")
+stretch_mode = 4

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d2bc4qikgjo8b"]
+
+[ext_resource type="PackedScene" uid="uid://b3j5yl8xlep66" path="res://Scenes/Utility/BaseBullet/BaseBullet.tscn" id="1_ptuv3"]
+[ext_resource type="Texture2D" uid="uid://chsplf03504gr" path="res://assets/items/bullet2.png" id="2_akw05"]
+
+[node name="EnemyBullet" unique_id=1921267588 instance=ExtResource("1_ptuv3")]
+collision_layer = 16
+collision_mask = 4
+
+[node name="Sprite2D" parent="." index="1" unique_id=953017392]
+texture = ExtResource("2_akw05")

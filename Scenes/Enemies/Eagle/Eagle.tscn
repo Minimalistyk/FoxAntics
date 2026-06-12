@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dvw0bulxt7qj6"]
+
+[ext_resource type="PackedScene" uid="uid://cqfj0ej28x7yp" path="res://Scenes/Enemies/EnemyBase/EnemyBase.tscn" id="1_euo1a"]
+[ext_resource type="Texture2D" uid="uid://djtal5uy50erw" path="res://assets/enemies/eagle/eagle-attack.png" id="2_8eptn"]
+[ext_resource type="Script" uid="uid://bccjyuf51k0gx" path="res://Scenes/Enemies/Eagle/Eagle.gd" id="2_luig0"]
+[ext_resource type="PackedScene" uid="uid://jclw0lutaetu" path="res://Scenes/Utility/Shooter/Shooter.tscn" id="4_f4258"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_luig0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4258"]
+atlas = ExtResource("2_8eptn")
+region = Rect2(0, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhy2t"]
+atlas = ExtResource("2_8eptn")
+region = Rect2(40, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foiie"]
+atlas = ExtResource("2_8eptn")
+region = Rect2(80, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs16j"]
+atlas = ExtResource("2_8eptn")
+region = Rect2(120, 0, 40, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_past0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4258")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhy2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_foiie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gs16j")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rdues"]
+radius = 15.0
+
+[node name="Eagle" unique_id=333019303 instance=ExtResource("1_euo1a")]
+collision_mask = 0
+script = ExtResource("2_luig0")
+fly_speed = Vector2(35, 15)
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=62385354]
+shape = SubResource("CircleShape2D_luig0")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=987821164]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_past0")
+animation = &"fly"
+
+[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(1571470099) index="0" unique_id=1497540519]
+shape = SubResource("CircleShape2D_rdues")
+
+[node name="PlayerDetecotr" type="RayCast2D" parent="." index="4" unique_id=399157472]
+target_position = Vector2(0, 300)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="DirectionTimer" type="Timer" parent="." index="5" unique_id=47050397]
+wait_time = 3.0
+
+[node name="Shooter" parent="." index="6" unique_id=1479004237 instance=ExtResource("4_f4258")]
+speed = 175.0
+shoot_delay = 1.5
+bullet_key = 3
+
+[connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]

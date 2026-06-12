@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bgcnjrpcrcjec"]
+
+[ext_resource type="Script" uid="uid://cmmvyu4igp6pl" path="res://Scenes/Player/Player.gd" id="1_ft8w5"]
+[ext_resource type="Texture2D" uid="uid://cfr10bn8wgt35" path="res://assets/player/player-single.png" id="1_s0eop"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s0eop"]
+radius = 8.0
+height = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1475719446]
+script = ExtResource("1_ft8w5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2084956681]
+texture = ExtResource("1_s0eop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=909898954]
+shape = SubResource("CapsuleShape2D_s0eop")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1719480580]
+zoom = Vector2(2.3, 2.3)
+
+[node name="Label" type="Label" parent="." unique_id=537858319]
+offset_right = 40.0
+offset_bottom = 23.0

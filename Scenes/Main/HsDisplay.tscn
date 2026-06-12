@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cbxef58a8uckf"]
+
+[ext_resource type="LabelSettings" uid="uid://1e448ni5wtci" path="res://Resources/label_high_score.tres" id="1_i8772"]
+[ext_resource type="Script" uid="uid://ctwcql1f02ds7" path="res://Scenes/Main/HsDisplay.gd" id="1_owik1"]
+
+[node name="HSDisplay" type="VBoxContainer" unique_id=1403827058]
+modulate = Color(1, 1, 1, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_owik1")
+
+[node name="LabelScore" type="Label" parent="." unique_id=1588838504]
+layout_mode = 2
+text = "0932"
+label_settings = ExtResource("1_i8772")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelTime" type="Label" parent="." unique_id=725420334]
+layout_mode = 2
+text = "10/10/2020"
+label_settings = ExtResource("1_i8772")

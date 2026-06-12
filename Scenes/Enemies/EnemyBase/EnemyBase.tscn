@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cqfj0ej28x7yp"]
+
+[ext_resource type="Script" uid="uid://cuooemlauylo2" path="res://Scenes/Enemies/EnemyBase/EnemyBase.gd" id="1_0sb85"]
+
+[node name="EnemyBase" type="CharacterBody2D" unique_id=333019303]
+collision_layer = 0
+script = ExtResource("1_0sb85")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=62385354]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=987821164]
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1571470099]
+collision_layer = 8
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1497540519]
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=78129858]
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
